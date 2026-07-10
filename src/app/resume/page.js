@@ -9,13 +9,14 @@ export default function Resume() {
 
     return (
         <section className="resume-wrapper section">
+            
+            <div className="print-btn-container no-print">
+                <button onClick={handlePrint} className="btn print-btn magnetic">
+                    <i className="fa-solid fa-print"></i> Print
+                </button>
+            </div>
+
             <div className="resume-document">
-                
-                <div className="print-btn-container no-print">
-                    <button onClick={handlePrint} className="btn print-btn magnetic">
-                        <i className="fa-solid fa-print"></i> Print
-                    </button>
-                </div>
 
                 {/* Left Sidebar */}
                 <aside className="resume-sidebar">
@@ -75,9 +76,15 @@ export default function Resume() {
 
                 {/* Right Main Content */}
                 <main className="resume-main">
-                    <div className="resume-header-main">
-                        <h1>Nandita AK</h1>
-                        <p>AI & Data Science | UI/UX Designer</p>
+                    <div className="resume-header-main" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                        <div>
+                            <h1>Nandita AK</h1>
+                            <p>AI & Data Science | UI/UX Designer</p>
+                        </div>
+                        <div className="qr-code-container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <img src="/qr-code.png" alt="Portfolio QR Code" className="resume-qr-code" />
+                            <span style={{ fontSize: '0.65rem', color: '#666', marginTop: '4px', letterSpacing: '0.5px' }}>Scan for Web</span>
+                        </div>
                     </div>
 
                     <div className="resume-section">

@@ -50,8 +50,8 @@ const skillCategories = [
         skills: [
             { name: "Content", img: "https://img.icons8.com/color/256/commercial.png" },
             { name: "Strategy", img: "https://img.icons8.com/color/256/positive-dynamic.png" },
-            { name: "SEO", img: "https://img.icons8.com/color/256/search-engine-optimization.png" },
-            { name: "Copywriting", img: "https://img.icons8.com/color/256/feather-pen.png" }
+            { name: "SEO", img: "https://img.icons8.com/color/256/google-web-search.png" },
+            { name: "Copywriting", img: "https://img.icons8.com/color/256/pen.png" }
         ],
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=100&w=2000"
     },
@@ -70,9 +70,27 @@ const skillCategories = [
 export default function Skills() {
     return (
         <section id="skills" className="skills section" style={{ paddingBottom: '100px' }}>
-            <h2 className="section-title" style={{ fontFamily: 'Times New Roman, serif' }}>
-                My <span className="highlight">Expertise</span>
-            </h2>
+            <div className="skills-header-banner" style={{ position: 'relative', width: '100%', aspectRatio: '16/4', borderRadius: '24px', overflow: 'hidden', border: '1px solid var(--glass-border)', marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <img 
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=100&w=2400" 
+                    alt="Technology and Expertise" 
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }} 
+                />
+                <h2 style={{ 
+                    position: 'relative', 
+                    zIndex: 1, 
+                    fontFamily: 'Times New Roman, serif', 
+                    fontSize: 'clamp(2.5rem, 6vw, 6rem)',
+                    margin: 0,
+                    color: 'white',
+                    mixBlendMode: 'difference',
+                    textTransform: 'uppercase',
+                    letterSpacing: '5px',
+                    textAlign: 'center'
+                }}>
+                    My Expertise
+                </h2>
+            </div>
             <div className="skills-container" style={{ display: 'flex', flexDirection: 'column', gap: '80px', marginTop: '50px' }}>
                 {skillCategories.map((category, idx) => (
                     <div key={idx} className="skill-category-block">

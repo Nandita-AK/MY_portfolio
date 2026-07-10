@@ -143,6 +143,16 @@
     letter-spacing: 1px;
 }
 
+.resume-qr-code {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    padding: 3px;
+    background: #fff;
+}
+
 .resume-section {
     margin-bottom: 35px;
 }
@@ -209,32 +219,32 @@
 
 /* Print Button */
 .print-btn-container {
-    position: absolute;
-    top: 25px;
-    right: 25px;
-    z-index: 10;
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 100;
 }
 
 .btn.print-btn {
     background-color: #7059F8;
     color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 15px 30px;
+    border-radius: 50px;
     border: none;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     font-family: Arial, sans-serif;
     font-weight: bold;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(112, 89, 248, 0.4);
+    box-shadow: 0 10px 25px rgba(112, 89, 248, 0.4);
 }
 
 .btn.print-btn:hover {
     background-color: #5b46d9;
-    transform: translateY(-2px);
+    transform: translateY(-5px);
 }
 
 @media print {
@@ -277,39 +287,53 @@
         print-color-adjust: exact !important;
         background-color: #f8f9fa !important;
         border-right: 1px solid #e9ecef !important;
-        width: 35% !important; /* Slightly wider on print to prevent text wrapping */
-        padding: 40px 25px !important;
+        width: 35% !important; 
+        padding: 25px 20px !important; /* Compressed padding */
         display: block !important;
     }
     .resume-main {
         width: 65% !important;
-        padding: 40px 35px !important;
+        padding: 25px 30px !important; /* Compressed padding */
         display: block !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         background-color: #ffffff !important;
     }
     .resume-section {
-        break-inside: avoid;
+        margin-bottom: 18px !important;
+    }
+    .resume-section-title {
+        break-after: avoid;
+        font-size: 1.15rem !important; 
+        margin-bottom: 10px !important; 
+        padding-bottom: 2px !important;
     }
     .resume-item {
         break-inside: avoid;
+        margin-bottom: 12px !important;
     }
     .resume-skills-group {
         break-inside: avoid;
+        margin-bottom: 10px !important;
     }
     
-    /* Slightly scale down fonts for print to prevent wrapping */
-    .resume-header-main h1 { font-size: 3rem !important; }
-    .resume-header-main p { font-size: 1.15rem !important; }
-    .resume-section-title { font-size: 1.35rem !important; margin-bottom: 15px !important; }
-    .resume-item h3 { font-size: 1.2rem !important; }
-    .resume-item h4 { font-size: 1rem !important; margin-bottom: 5px !important; }
-    .resume-section > p, .resume-item p { font-size: 0.95rem !important; line-height: 1.5 !important; }
-    .sidebar-title { font-size: 1.1rem !important; }
-    .contact-list li { font-size: 0.9rem !important; margin-bottom: 8px !important; }
-    .resume-skills-group li { padding: 4px 10px !important; font-size: 0.8rem !important; }
-    .resume-profile-img { width: 140px !important; height: 140px !important; margin-bottom: 25px !important; }
+    /* Aggressively scale down fonts and margins for true 1-page fit */
+    .resume-header-main { margin-bottom: 20px !important; }
+    .resume-header-main h1 { font-size: 2.6rem !important; margin-bottom: 0 !important; }
+    .resume-header-main p { font-size: 1.05rem !important; margin-top: 0 !important; }
+    .resume-item h3 { font-size: 1.05rem !important; margin-bottom: 2px !important; }
+    .resume-item h4 { font-size: 0.95rem !important; margin-bottom: 3px !important; }
+    .resume-section > p, .resume-item p { font-size: 0.85rem !important; line-height: 1.35 !important; }
+    
+    .sidebar-section { margin-bottom: 15px !important; }
+    .sidebar-title { font-size: 1rem !important; margin-bottom: 8px !important; padding-bottom: 2px !important; }
+    .contact-list li { font-size: 0.85rem !important; margin-bottom: 6px !important; }
+    
+    .resume-skills-group h4 { margin-bottom: 4px !important; font-size: 0.9rem !important; }
+    .resume-skills-group li { padding: 3px 8px !important; font-size: 0.75rem !important; }
+    
+    .resume-profile-img { width: 110px !important; height: 110px !important; margin-bottom: 15px !important; }
+    .resume-qr-code { width: 80px !important; height: 80px !important; }
     
     #nextjs-portal { display: none !important; }
 }
